@@ -1,0 +1,24 @@
+Observations for Different Discount Factors
+
+Easy Grid:
+- The policy remains the same for all discount factors.
+- The environment is deterministic, so the shortest path to the goal is always optimal.
+- Increasing gamma increases state values but does not change the policy.
+
+Medium Grid:
+- The policy changes as gamma increases.
+- For gamma = 0.90, the agent takes a safer path and avoids the negative terminal state.
+- For gamma = 0.99, the agent takes a more direct path, even though it risks reaching the negative state due to stochastic transitions.
+- This shows that higher gamma values encourage risk-taking to maximize long-term reward.
+
+Hard Grid:
+- The effect of gamma is more pronounced due to higher noise and more obstacles.
+- For gamma = 0.90, the agent avoids narrow paths near the negative terminal and chooses safer routes.
+- For gamma = 0.99, the agent takes more direct paths and is willing to risk entering the negative terminal.
+- This demonstrates how the agent balances risk and reward differently based on the discount factor.
+
+Iteration Counts:
+- Easy grid converged in 8 iterations for all gamma values.
+- Medium grid required more iterations as gamma increased (28, 32, 36).
+- Hard grid also required more iterations as gamma increased (29, 34, 40).
+- Higher gamma values require more iterations because future rewards have a greater influence on value updates.
